@@ -8,6 +8,8 @@ services:
       - PGID=0 # Group ID (adjust as needed)
       - TZ=Etc/UTC # Your timezone
       - CLI_ARGS= # Optional, for advanced command-line arguments
+      - SETTINGS_ENCRYPTION_KEY=
+      - DUPLICATI__WEBSERVICE_PASSWORD=
     volumes:
       - ./config:/config # Persistent storage for Duplicati's configuration
       - ./backups:/backups # Where Duplicati stores its backup files
