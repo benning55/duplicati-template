@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  duplicati:
+    image: lscr.io/linuxserver/duplicati:latest # Or the official duplicati/duplicati image
+    container_name: duplicati
+    environment:
+      - PUID=0 # User ID (adjust as needed)
+      - PGID=0 # Group ID (adjust as needed)
+      - TZ=Etc/UTC # Your timezone
+      - CLI_ARGS= # Optional, for advanced command-line arguments
+    volumes:
+      - ./config:/config # Persistent storage for Duplicati's configuration
+      - ./backups:/backups # Where Duplicati stores its backup files
+      - /:/source # The data you want to back up
+    ports:
+      - 8200:8200 # Access Duplicati's web interface
+    restart: unless-stopped
+
